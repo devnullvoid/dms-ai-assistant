@@ -5,6 +5,7 @@ import Quickshell
 import qs.Common
 import "./markdown2html.js" as Markdown2Html
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -95,7 +96,7 @@ Item {
                     border.width: 1
                     border.color: root.isUser ? Theme.withAlpha(Theme.primary, 0.35) : Theme.surfaceVariantAlpha
 
-                    DankIcon {
+                    DIcon {
                         anchors.centerIn: parent
                         name: root.isUser ? "person" : "smart_toy"
                         size: 14
@@ -105,7 +106,7 @@ Item {
 
                 Item { Layout.fillWidth: !root.isUser }
 
-                DankActionButton {
+                DActionButton {
                     visible: !root.isUser && root.status === "ok"
                     iconName: "refresh"
                     buttonSize: 24
@@ -118,7 +119,7 @@ Item {
                     }
                 }
 
-                DankActionButton {
+                DActionButton {
                     visible: !root.isUser && root.status === "ok"
                     iconName: "content_copy"
                     buttonSize: 24

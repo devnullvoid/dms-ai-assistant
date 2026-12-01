@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import qs.Common
 import qs.Widgets
 import qs.Services
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -362,7 +363,7 @@ Item {
 
                 Item { Layout.fillWidth: true }
 
-                DankButton {
+                DButton {
                     text: I18n.tr("Close")
                     iconName: "close"
                     onClicked: {
@@ -372,7 +373,7 @@ Item {
                 }
             }
 
-            DankFlickable {
+            DFlickable {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
@@ -405,7 +406,7 @@ Item {
                                 width: parent.width
                                 spacing: Theme.spacingM
 
-                                DankIcon {
+                                DIcon {
                                     name: "settings"
                                     size: Theme.iconSize
                                     color: Theme.primary
@@ -431,7 +432,7 @@ Item {
                                     font.pixelSize: Theme.fontSizeSmall
                                     color: Theme.surfaceVariantText
                                 }
-                                DankDropdown {
+                                DDropdown {
                                     width: parent.width
                                     options: ["openai", "anthropic", "gemini", "inception", "ollama", "custom"]
                                     currentValue: root.provider
@@ -443,7 +444,7 @@ Item {
                                     font.pixelSize: Theme.fontSizeSmall
                                     color: Theme.surfaceVariantText
                                 }
-                                DankDropdown {
+                                DDropdown {
                                     width: parent.width
                                     enabled: !aiService.conversationBusy
                                     options: (aiService.modelPresets || []).map(preset => preset.name)
@@ -463,7 +464,7 @@ Item {
                                     font.pixelSize: Theme.fontSizeSmall
                                     wrapMode: Text.WordWrap
                                 }
-                                DankTextField {
+                                DTextField {
                                     width: parent.width
                                     text: root.presetNameDraft
                                     placeholderText: I18n.tr("Preset name")
@@ -473,26 +474,26 @@ Item {
                                     width: parent.width
                                     spacing: Theme.spacingS
                                     enabled: !aiService.conversationBusy
-                                    DankButton {
+                                    DButton {
                                         text: I18n.tr("Save as preset")
                                         enabled: root.presetNameDraft.trim().length > 0
                                         onClicked: root.managePreset("create")
                                     }
-                                    DankButton {
+                                    DButton {
                                         text: I18n.tr("Update preset")
                                         enabled: !!aiService.selectedModelPreset
                                         onClicked: root.managePreset("update")
                                     }
-                                    DankButton {
+                                    DButton {
                                         text: I18n.tr("Duplicate")
                                         onClicked: root.managePreset("duplicate")
                                     }
-                                    DankButton {
+                                    DButton {
                                         text: I18n.tr("Rename")
                                         enabled: !!aiService.selectedModelPreset && root.presetNameDraft.trim().length > 0
                                         onClicked: root.managePreset("rename")
                                     }
-                                    DankButton {
+                                    DButton {
                                         text: I18n.tr("Delete preset")
                                         enabled: (aiService.modelPresets || []).length > 1
                                             && aiService.modelPresets[0].id !== aiService.selectedPresetId
@@ -515,11 +516,11 @@ Item {
                                     }
                                     Row {
                                         spacing: Theme.spacingS
-                                        DankButton {
+                                        DButton {
                                             text: I18n.tr("Cancel")
                                             onClicked: root.showDeletePresetConfirm = false
                                         }
-                                        DankButton {
+                                        DButton {
                                             text: I18n.tr("Delete")
                                             enabled: !aiService.conversationBusy
                                             onClicked: root.managePreset("delete")
@@ -540,7 +541,7 @@ Item {
                                     font.pixelSize: Theme.fontSizeSmall
                                     color: Theme.surfaceVariantText
                                 }
-                                DankTextField {
+                                DTextField {
                                     width: parent.width
                                     text: root.baseUrl
                                     placeholderText: "https://api.openai.com"
@@ -556,7 +557,7 @@ Item {
                                     font.pixelSize: Theme.fontSizeSmall
                                     color: Theme.surfaceVariantText
                                 }
-                                DankDropdown {
+                                DDropdown {
                                     width: parent.width
                                     visible: (aiService.availableModels?.length ?? 0) > 0
                                     options: aiService.selectableModels || []
@@ -566,7 +567,7 @@ Item {
                                         aiService.setCurrentModel(value)
                                     }
                                 }
-                                DankTextField {
+                                DTextField {
                                     width: parent.width
                                     text: root.model
                                     placeholderText: root.provider === "ollama" ? "llama3.2" : "gpt-5.2"
@@ -580,7 +581,7 @@ Item {
                                     width: parent.width
                                     spacing: Theme.spacingM
 
-                                    DankButton {
+                                    DButton {
                                         text: aiService.modelsLoading ? I18n.tr("Refreshing…") : I18n.tr("Refresh Models")
                                         iconName: "refresh"
                                         enabled: !aiService.modelsLoading
@@ -629,7 +630,7 @@ Item {
                                         }
                                     }
 
-                                    DankToggle {
+                                    DToggle {
                                         checked: root.geminiWebSearch
                                         onToggled: checked => saveActiveField("geminiWebSearch", checked)
                                     }
@@ -650,7 +651,7 @@ Item {
                                     color: Theme.surfaceVariantText
                                     visible: root.provider === "inception"
                                 }
-                                DankDropdown {
+                                DDropdown {
                                     width: parent.width
                                     visible: root.provider === "inception"
                                     options: ["instant", "low", "medium", "high"]
@@ -678,7 +679,7 @@ Item {
                                             width: parent.width
                                         }
                                     }
-                                    DankToggle {
+                                    DToggle {
                                         checked: root.inceptionReasoningSummary
                                         onToggled: checked => saveActiveField("inceptionReasoningSummary", checked)
                                     }
@@ -704,7 +705,7 @@ Item {
                                             width: parent.width
                                         }
                                     }
-                                    DankToggle {
+                                    DToggle {
                                         checked: root.inceptionReasoningSummaryWait
                                         onToggled: checked => saveActiveField("inceptionReasoningSummaryWait", checked)
                                     }
@@ -734,7 +735,7 @@ Item {
                                 width: parent.width
                                 spacing: Theme.spacingM
 
-                                DankIcon {
+                                DIcon {
                                     name: "vpn_key"
                                     size: Theme.iconSize
                                     color: Theme.primary
@@ -768,7 +769,7 @@ Item {
                                     color: Theme.surfaceVariantText
                                     wrapMode: Text.WordWrap
                                 }
-                                DankTextField {
+                                DTextField {
                                     id: apiKeyField
                                     width: parent.width
                                     objectName: "apiKeyField"
@@ -779,7 +780,7 @@ Item {
                                     onTextEdited: root.editApiKey(text)
                                     onEditingFinished: root.commitApiKey()
                                 }
-                                DankButton {
+                                DButton {
                                     text: I18n.tr("Save key")
                                     iconName: "save"
                                     enabled: root.apiKeyDirty
@@ -801,7 +802,7 @@ Item {
                                     font.pixelSize: Theme.fontSizeSmall
                                     color: Theme.surfaceVariantText
                                 }
-                                DankTextField {
+                                DTextField {
                                     width: parent.width
                                     text: root.apiKeyEnvVar
                                     placeholderText: root.provider === "ollama" ? I18n.tr("Optional override") : I18n.tr("e.g. OPENAI_API_KEY")
@@ -827,7 +828,7 @@ Item {
                                         color: Theme.surfaceText
                                         font.pixelSize: Theme.fontSizeMedium
                                     }
-                                    DankToggle {
+                                    DToggle {
                                         checked: root.saveApiKey
                                         onToggled: checked => root.setRememberApiKey(checked)
                                     }
@@ -856,7 +857,7 @@ Item {
                                 width: parent.width
                                 spacing: Theme.spacingM
 
-                                DankIcon {
+                                DIcon {
                                     name: "thermostat"
                                     size: Theme.iconSize
                                     color: Theme.primary
@@ -885,7 +886,7 @@ Item {
                                 }
                             }
 
-                            DankSlider {
+                            DSlider {
                                 width: parent.width
                                 height: 32
                                 minimum: 0
@@ -917,7 +918,7 @@ Item {
                                 width: parent.width
                                 spacing: Theme.spacingM
 
-                                DankIcon {
+                                DIcon {
                                     name: "data_usage"
                                     size: Theme.iconSize
                                     color: Theme.primary
@@ -946,7 +947,7 @@ Item {
                                 }
                             }
 
-                            DankSlider {
+                            DSlider {
                                 width: parent.width
                                 height: 32
                                 minimum: 128
@@ -979,7 +980,7 @@ Item {
                                 width: parent.width
                                 spacing: Theme.spacingM
 
-                                DankIcon {
+                                DIcon {
                                     name: "code"
                                     size: Theme.iconSize
                                     color: Theme.primary
@@ -1022,7 +1023,7 @@ Item {
                                     }
                                 }
 
-                                DankToggle {
+                                DToggle {
                                     id: monoToggle
                                     anchors.right: parent.right
                                     anchors.verticalCenter: parent.verticalCenter
