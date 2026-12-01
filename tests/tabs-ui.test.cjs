@@ -30,10 +30,10 @@ QtObject {
     Component.onCompleted: { onPrimary = "white"; }
 }`);
         fs.writeFileSync(path.join(fixture, 'qs/Common/I18n.qml'), 'pragma Singleton\nimport QtQuick\nQtObject { function tr(value) { return value; } }\n');
-        fs.mkdirSync(path.join(fixture, 'qs/Widgets'), {recursive: true});
-        fs.writeFileSync(path.join(fixture, 'qs/Widgets/qmldir'), 'module qs.Widgets\nDankIcon 1.0 DankIcon.qml\nDankActionButton 1.0 DankActionButton.qml\n');
-        fs.writeFileSync(path.join(fixture, 'qs/Widgets/DankIcon.qml'), 'import QtQuick\nText { property string name: ""; property int size: 14; text: "×"; font.pixelSize: size }\n');
-        fs.writeFileSync(path.join(fixture, 'qs/Widgets/DankActionButton.qml'), `import QtQuick
+        fs.mkdirSync(path.join(fixture, 'qs/DCommon/Widgets'), {recursive: true});
+        fs.writeFileSync(path.join(fixture, 'qs/DCommon/Widgets/qmldir'), 'module qs.DCommon.Widgets\nDIcon 1.0 DIcon.qml\nDActionButton 1.0 DActionButton.qml\n');
+        fs.writeFileSync(path.join(fixture, 'qs/DCommon/Widgets/DIcon.qml'), 'import QtQuick\nText { property string name: ""; property int size: 14; text: "×"; font.pixelSize: size }\n');
+        fs.writeFileSync(path.join(fixture, 'qs/DCommon/Widgets/DActionButton.qml'), `import QtQuick
 Item {
     property string iconName: ""
     property string tooltipText: ""
