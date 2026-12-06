@@ -6,6 +6,7 @@ import Quickshell
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -213,7 +214,7 @@ Item {
                 Layout.preferredHeight: 36
 
                 sourceComponent: Component {
-                    DankDropdown {
+                    DDropdown {
                         options: (aiService.modelPresets || []).map(preset => preset.name + " · " + preset.values.model)
                             .concat([I18n.tr("Custom…")])
                         currentValue: (aiService.customModelSettings ? I18n.tr("Custom") : aiService.activePresetName) + " · " + aiService.model
@@ -272,13 +273,13 @@ Item {
 
             Item { Layout.fillWidth: true }
 
-            DankActionButton {
+            DActionButton {
                 iconName: "settings"
                 tooltipText: showSettingsMenu ? I18n.tr("Hide settings") : I18n.tr("Settings")
                 onClicked: showSettingsMenu = !showSettingsMenu
             }
 
-            DankActionButton {
+            DActionButton {
                 iconName: "more_vert"
                 tooltipText: I18n.tr("More")
                 onClicked: showOverflowMenu = !showOverflowMenu
@@ -362,13 +363,13 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     visible: !hasApiKey
 
-                    DankButton {
+                    DButton {
                         text: I18n.tr("Open Settings")
                         iconName: "settings"
                         onClicked: showSettingsMenu = true
                     }
 
-                    DankButton {
+                    DButton {
                         text: I18n.tr("Paste API Key")
                         iconName: "vpn_key"
                         onClicked: {
@@ -383,19 +384,19 @@ Item {
                     spacing: Theme.spacingS
                     visible: hasApiKey
 
-                    DankButton {
+                    DButton {
                         text: I18n.tr("Summarize clipboard")
                         iconName: "summarize"
                         onClicked: prefillPrompt(I18n.tr("Summarize the clipboard text into concise bullets."))
                     }
 
-                    DankButton {
+                    DButton {
                         text: I18n.tr("Draft reply")
                         iconName: "edit"
                         onClicked: prefillPrompt(I18n.tr("Draft a concise, professional reply to this message:"))
                     }
 
-                    DankButton {
+                    DButton {
                         text: I18n.tr("Explain error")
                         iconName: "bug_report"
                         onClicked: prefillPrompt(I18n.tr("Explain this error and provide a fix:"))
@@ -516,7 +517,7 @@ Item {
 
                         Item { Layout.fillWidth: true }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "send"
                             tooltipText: I18n.tr("Send")
                             enabled: composer.text && composer.text.trim().length > 0 && !aiService.conversationBusy
@@ -526,7 +527,7 @@ Item {
                             onClicked: sendCurrentMessage()
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "stop"
                             tooltipText: I18n.tr("Stop")
                             enabled: aiService.isStreaming
@@ -547,7 +548,7 @@ Item {
         id: settingsPanelLoader
         anchors.fill: parent
         // Recreate settings panel each time it is opened.
-        // Keeping a hidden instance mounted causes DankDropdown to stop handling
+        // Keeping a hidden instance mounted causes DDropdown to stop handling
         // interaction after the first open/close cycle (see issue #2).
         active: showSettingsMenu
         sourceComponent: settingsPanelComponent
@@ -595,7 +596,7 @@ Item {
                 anchors.margins: Theme.spacingM
                 spacing: Theme.spacingS
 
-                DankButton {
+                DButton {
                     text: showSettingsMenu ? I18n.tr("Hide settings") : I18n.tr("Settings")
                     iconName: "settings"
                     width: parent.width
@@ -611,7 +612,7 @@ Item {
                     color: Theme.outlineMedium
                 }
 
-                DankButton {
+                DButton {
                     text: I18n.tr("Copy entire chat")
                     iconName: "content_copy"
                     width: parent.width
@@ -622,7 +623,7 @@ Item {
                     }
                 }
 
-                DankButton {
+                DButton {
                     text: I18n.tr("Clear current chat")
                     iconName: "delete_sweep"
                     width: parent.width
@@ -639,7 +640,7 @@ Item {
                     color: Theme.outlineMedium
                 }
 
-                DankButton {
+                DButton {
                     text: I18n.tr("Close")
                     iconName: "close"
                     width: parent.width
@@ -718,12 +719,12 @@ Item {
                     spacing: Theme.spacingS
                     anchors.right: parent.right
 
-                    DankButton {
+                    DButton {
                         text: I18n.tr("Cancel")
                         onClicked: showNewChatConfirm = false
                     }
 
-                    DankButton {
+                    DButton {
                         text: pendingCloseConversationId ? I18n.tr("Close conversation") : I18n.tr("Clear history")
                         iconName: "keyboard_return"
                         onClicked: {

@@ -32,7 +32,7 @@ Item {
             id: variants
             model: Quickshell.screens
 
-            delegate: DankSlideout {
+            delegate: DSlideout {
                 id: slideout
                 required property var modelData
                 title: "AI Assistant"

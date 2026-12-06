@@ -1,6 +1,6 @@
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -23,7 +23,7 @@ Item {
             renamed(id, title.trim());
     }
 
-    DankActionButton {
+    DActionButton {
         id: scrollLeftButton
         objectName: "scrollConversationTabsLeft"
         anchors.left: parent.left
@@ -161,7 +161,7 @@ Item {
                         visible: root.conversations.length > 1 && !tab.editing
                         Accessible.role: Accessible.Button
                         Accessible.name: I18n.tr("Close conversation")
-                        DankIcon {
+                        DIcon {
                             anchors.centerIn: parent
                             name: "close"
                             size: 14
@@ -187,7 +187,7 @@ Item {
     }
     onConversationsChanged: Qt.callLater(tabScroll.revealActive)
 
-    DankActionButton {
+    DActionButton {
         id: scrollRightButton
         objectName: "scrollConversationTabsRight"
         anchors.right: newButton.left
@@ -202,7 +202,7 @@ Item {
         onClicked: tabScroll.scrollTabs(1)
     }
 
-    DankActionButton {
+    DActionButton {
         id: newButton
         objectName: "newConversationButton"
         anchors.right: parent.right

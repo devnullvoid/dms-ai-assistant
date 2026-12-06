@@ -168,7 +168,7 @@ AIAssistant/
 
 2. **Add provider to dropdown** in `AIAssistantSettings.qml`:
    ```qml
-   DankDropdown {
+   DDropdown {
        options: ["openai", "anthropic", "gemini", "custom", "newProvider"]
    }
    ```
@@ -200,7 +200,7 @@ AIAssistant/
 
 3. **Add UI control**:
    ```qml
-   DankToggle {
+   DToggle {
        checked: root.newSetting
        onToggled: checked => save("newSetting", checked)
    }

@@ -63,8 +63,8 @@ Item {
     QtObject { id: composer; function forceActiveFocus() {} }
     ${['showTemporaryHint', 'startNewChat', 'requestClearHistory', 'requestCloseConversation', 'confirmClearHistory'].map(name => chatMethods.get(name)).join('\n')}
 }`);
-        const fieldStart = settings.indexOf('                                DankTextField {\n                                    id: apiKeyField');
-        const fieldEnd = settings.indexOf('\n                                DankButton {', fieldStart);
+        const fieldStart = settings.indexOf('                                DTextField {\n                                    id: apiKeyField');
+        const fieldEnd = settings.indexOf('\n                                DButton {', fieldStart);
         assert.ok(fieldStart >= 0 && fieldEnd > fieldStart);
         const field = settings.slice(fieldStart, fieldEnd);
         const settingsProperties = settings.slice(settings.indexOf('    required property var aiService'), settings.indexOf('    function save('));
@@ -80,7 +80,7 @@ Item {
     ${field}
     Connections { target: PluginService; function onPluginDataChanged(pId) { if (pId === root.pluginId) root.load(); } }
 }`);
-        fs.writeFileSync(path.join(fixture, 'DankTextField.qml'), `import QtQuick.Controls
+        fs.writeFileSync(path.join(fixture, 'DTextField.qml'), `import QtQuick.Controls
 TextField {
     property string leftIconName: ""
     // DMS's DTextField forwards textChanged, including programmatic updates.
