@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-06
+
+### Changed
+
+- Replace deprecated Dank widget wrappers with their current DMS equivalents (#15). Requires DMS 2.0.0 or newer.
+
 ## [1.9.0] - 2026-11-15
 
 ### Added
